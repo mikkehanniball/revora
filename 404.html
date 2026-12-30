@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, shrink-to-fit=no" />
+    <title>REVORA</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0a0a0f" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="REVORA" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="/revora/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/revora/ikona-180.png" />
+    <script>
+window.REVORA_VERSION='1.0.0 (2026-12-30 16:42)';
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__install=e});
+if('serviceWorker' in navigator)addEventListener('load',async()=>{try{
+await navigator.serviceWorker.register('/revora/sw.js');await navigator.serviceWorker.ready;
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+if(!navigator.serviceWorker.controller)await new Promise(r=>navigator.serviceWorker.addEventListener('controllerchange',r,{once:true}));
+setTimeout(async()=>{for(const u of new Set(performance.getEntriesByType('resource').map(x=>x.name).filter(x=>x.startsWith(location.origin+'/revora/assets/'))))await(await fetch(u)).arrayBuffer()},3000)
+}catch(e){}});
+</script>
+    <style id="expo-reset">
+      html, body { height: 100%; background: #000; -webkit-tap-highlight-color: transparent; }
+      body { overflow: hidden; }
+      #root { display: flex; height: 100%; flex: 1; }
+    </style>
+  <link rel="icon" href="/revora/favicon.ico"/></head>
+  <body>
+    <noscript>REVORA potřebuje zapnutý JavaScript.</noscript>
+    <div id="root"></div>
+  <script src="/revora/_expo/static/js/web/__expo-metro-runtime-a75cbb0a3bb0b930e7b6db73a09a7b53.js" defer></script><script src="/revora/_expo/static/js/web/__common-7e613d831341ace049d2ffb2f33a556f.js" defer></script><script src="/revora/_expo/static/js/web/entry-a6fc9e622de3f58faf8167d0ab2135a6.js" defer></script>
+</body>
+</html>
