@@ -13,14 +13,21 @@
     <link rel="manifest" href="/revora/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/revora/ikona-180.png" />
     <script>
-window.REVORA_VERSION='1.0.0 (2027-01-01 14:28)';
+window.REVORA_VERSION='1.0.0 (2027-01-01 14:40)';
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__install=e});
-if('serviceWorker' in navigator)addEventListener('load',async()=>{try{
-await navigator.serviceWorker.register('/revora/sw.js');await navigator.serviceWorker.ready;
+if('serviceWorker' in navigator){const sw=navigator.serviceWorker,had=!!sw.controller;let once=false;const again=()=>{if(!once){once=true;location.reload()}};
+if(had)sw.addEventListener('controllerchange',again);
+addEventListener('load',async()=>{try{
+const reg=await sw.register('/revora/sw.js');
+const free=()=>{try{return !JSON.parse(localStorage.getItem('revora')||'{}').active}catch(e){return true}},calm=()=>/^(treninky|kampane|obchod|satnik|spolecnici|profil|rank)?$/.test(location.pathname.slice('/revora/'.length));
+const use=()=>{if(reg.waiting&&free())reg.waiting.postMessage('nova')};
+if(had){const t=await(await fetch('/revora/index.html')).text(),v=/REVORA_VERSION='([^']*)/.exec(t)?.[1];if(v&&v!==window.REVORA_VERSION&&sessionStorage.getItem('revora-v')!==v){sessionStorage.setItem('revora-v',v);return again()}}
+use();document.addEventListener('visibilitychange',()=>{if(document.hidden){if(calm())use()}else reg.update().catch(()=>{})});
+await sw.ready;
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
 if(!navigator.serviceWorker.controller)await new Promise(r=>navigator.serviceWorker.addEventListener('controllerchange',r,{once:true}));
 setTimeout(async()=>{for(const u of new Set(performance.getEntriesByType('resource').map(x=>x.name).filter(x=>x.startsWith(location.origin+'/revora/assets/'))))await(await fetch(u)).arrayBuffer()},3000)
-}catch(e){}});
+}catch(e){}})}
 </script>
     <style id="expo-reset">
       html, body { height: 100%; background: #000; -webkit-tap-highlight-color: transparent; }
